@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ username }}! 👋</h2>
+        <p>You are logged in as: {{ role }}</p>
+
+        <h3>Your Results:</h3>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Mark</th>
+            </tr>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.subject }}</td>
+                <td>{{ result.mark }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="/logout">Logout</a>
+    </div>
+</body>
+</html>

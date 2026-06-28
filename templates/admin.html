@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Panel 👨‍💼</h2>
+
+        {% if message %}
+            <p class="success">{{ message }}</p>
+        {% endif %}
+
+        <h3>Add Student Result:</h3>
+
+        <form method="POST" action="/admin">
+            <input type="text" name="student_name" placeholder="Student Username" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <input type="number" name="mark" placeholder="Mark" required>
+            <button type="submit">Add Result</button>
+        </form>
+
+        <a href="/logout">Logout</a>
+    </div>
+</body>
+</html>
